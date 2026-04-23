@@ -179,7 +179,7 @@ exports.createItem = async (req, res) => {
 // Update item
 exports.updateItem = async (req, res) => {
   try {
-    const { name, description, category, totalQuantity, condition, location, image, status, serialNumber, purchaseDate, purchasePrice, quantity, requiresSupervisorApproval } = req.body;
+    const { name, description, category, totalQuantity, condition, location, image, status, serialNumber, purchaseDate, purchasePrice, quantity, supervisorApproval } = req.body;
 
     if (global.useMemory) {
       const item = inMemory.items.find(i => i._id === req.params.id);
@@ -196,7 +196,7 @@ exports.updateItem = async (req, res) => {
       if (purchaseDate) item.purchaseDate = purchaseDate;
       if (purchasePrice !== undefined) item.purchasePrice = purchasePrice;
       if (quantity !== undefined) item.quantity = quantity;
-      if (requiresSupervisorApproval !== undefined) item.requiresSupervisorApproval = requiresSupervisorApproval;
+      if (supervisorApproval !== undefined) item.supervisorApproval = supervisorApproval;
       req.app.locals.io.emit('item-updated', item);
       return res.json(item);
     }
@@ -216,7 +216,7 @@ exports.updateItem = async (req, res) => {
     if (purchaseDate) item.purchaseDate = purchaseDate;
     if (purchasePrice !== undefined) item.purchasePrice = purchasePrice;
     if (quantity !== undefined) item.quantity = quantity;
-    if (requiresSupervisorApproval !== undefined) item.requiresSupervisorApproval = requiresSupervisorApproval;
+    if (supervisorApproval !== undefined) item.supervisorApproval = supervisorApproval;
 
     await item.save();
     
@@ -293,3 +293,4 @@ exports.getInventoryStats = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
+

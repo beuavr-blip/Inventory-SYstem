@@ -1032,6 +1032,7 @@
         <script>
         const API_BASE = window.location.origin;
         let authToken = null;
+        let currentUser = null;
         const socket = (typeof io === 'function') ? io() : { on: () => {}, emit: () => {} };
 
             // search state
@@ -1132,10 +1133,11 @@
             }
             
             try {
-                const userData = JSON.parse(user);
-                document.getElementById('userName').textContent = userData.name || userData.username;
+                currentUser = JSON.parse(user);
+                document.getElementById('userName').textContent = currentUser.name || currentUser.username;
             } catch (err) {
                 console.error('Error parsing user data');
+                currentUser = { name: 'Admin', role: 'admin', username: 'admin' };
             }
 
             // item filter listeners
@@ -2950,3 +2952,6 @@
     </script>
 </body>
 </html>
+
+
+

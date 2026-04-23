@@ -17,8 +17,8 @@ const itemSchema = new mongoose.Schema({
   purchasePrice: { type: Number },
   location: { type: String }, // Office location/shelf
   image: { type: String }, // Base64 encoded image
-  status: { type: String, enum: ['available', 'borrowed', 'maintenance', 'damaged'], default: 'available' },
-  requiresSupervisorApproval: { type: Boolean, default: false },
+  status: { type: String, enum: ['available', 'borrowed', 'maintenance', 'damaged', 'deployed'], default: 'available' },
+  supervisorApproval: { type: String, enum: ['yes', 'no'], default: 'no' },
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
 }, { timestamps: true });

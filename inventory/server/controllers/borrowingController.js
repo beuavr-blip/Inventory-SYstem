@@ -64,7 +64,7 @@ exports.borrowItem = async (req, res) => {
     if (item.quantity < quantity) return res.status(400).json({ error: 'Insufficient quantity' });
 
     // Check if item requires supervisor approval
-    const requiresApproval = item.requiresSupervisorApproval;
+    const requiresApproval = item.supervisorApproval === 'yes';
     const isApproved = !requiresApproval || (req.user && (req.user.role === 'admin' || req.user.role === 'supervisor'));
 
     // create borrowing record
@@ -768,3 +768,4 @@ exports.downloadBorrowingDocx = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
+
